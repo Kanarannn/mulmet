@@ -677,11 +677,39 @@ printf("Umur = %d", umur);</textarea>
 
   const area = document.getElementById('codeArea');
   const out = document.getElementById('codeOutput');
-  const run = () => {
-    try { out.textContent = runC(area.value); }
-    catch (e) { out.textContent = 'Error: ' + e.message; }
+  const runBtn = document.getElementById('runBtn');
+
+  async function compileC(src) {
+    const hasMain = /\bmain\s*\(/.test(src);
+    const code = hasMain
+      ? src
+      : `#include <stdio.h>\n#include <stdlib.h>\n#include <stdbool.h>\nint main(void) {\n${src}\nreturn 0;\n}`;
+    const res = await fetch('https://wandbox.org/api/compile.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ compiler: 'gcc-head-c', code })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    const msg = [d.compiler_error, d.program_output, d.program_error].filter(Boolean).join('\n').trim();
+    return msg || 'Program dijalankan (tidak ada keluaran).';
+  }
+
+  const run = async () => {
+    const src = area.value;
+    if (!src.trim()) { out.textContent = ''; return; }
+    runBtn.disabled = true;
+    out.textContent = '⏳ Menjalankan kode...';
+    try {
+      out.textContent = await compileC(src);
+    } catch {
+      try { out.textContent = runC(src); }
+      catch (e) { out.textContent = 'Error: ' + e.message; }
+    } finally {
+      runBtn.disabled = false;
+    }
   };
-  document.getElementById('runBtn').onclick = run;
+  runBtn.onclick = run;
   document.getElementById('exampleBtn').onclick = () => {
     area.value = '#include <stdio.h>\n\nint main() {\n  int umur = 16;\n  printf("Umur saya %d tahun", umur);\n  return 0;\n}';
     run();
