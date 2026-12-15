@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TipeData — Belajar Tipe Data C</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="bg-[#F5F8FC] text-[#172342] min-h-screen flex flex-col">
+  <header class="max-w-6xl w-full mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 font-extrabold text-base text-[#172342]">
+      <span class="w-8 h-8 rounded-lg bg-[#141D38] text-white grid place-items-center text-xs font-mono">&lt;&gt;</span>
+      TipeData
+    </a>
+    <nav class="hidden sm:flex items-center gap-8 text-xs font-semibold text-slate-500">
+      <a href="index.html" class="text-[#172342] font-bold">Beranda</a>
+      <a href="app.html#materi" class="hover:text-[#172342]">Materi</a>
+      <a href="app.html#playground" class="hover:text-[#172342]">Playground</a>
+      <a href="app.html#games" class="hover:text-[#172342]">Mini Games</a>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <a class="btn btn-light px-5 py-2.5" href="app.html#login">Masuk</a>
+      <a class="btn btn-primary px-5 py-2.5" href="app.html#register">Daftar Gratis</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-6 flex-1 flex flex-col justify-center py-6 md:py-10">
+    <section class="grid md:grid-cols-2 gap-12 items-center py-6 md:py-10">
+      <div>
+        <span class="pill mb-5 gap-1.5"><span>🎓</span> Platform Belajar Pemrograman C</span>
+        <h1 class="text-4xl md:text-[44px] font-extrabold leading-[1.15] tracking-tight text-[#172342]">
+          Belajar Tipe Data<br>C Jadi Lebih Seru!
+        </h1>
+        <p class="text-xs md:text-sm text-slate-500 leading-6 mt-5 max-w-md">
+          Pahami konsep Integer, Float, Character, String, dan Boolean lewat materi visual, Code Playground interaktif, mini games sortir data, dan kuis evaluasi.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="app.html#dashboard" class="btn btn-primary px-6 py-3">Mulai Belajar Sekarang &rarr;</a>
+          <a href="app.html#materi" class="btn btn-light px-6 py-3">Lihat Materi</a>
+        </div>
+      </div>
+      <div class="dotted p-4 md:p-5 rounded-2xl">
+        <img src="assets/landing.jpg" class="hero-art rounded-xl" alt="Ilustrasi belajar pemrograman">
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-4 pt-6 pb-10" id="materi">
+      <a href="app.html#materi" class="card p-5 text-center hover:-translate-y-0.5 transition">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-blue-50 text-blue-700 grid place-items-center font-bold text-base mb-3">#</div>
+        <div class="text-sm font-bold text-[#172342]">Integer</div>
+        <p class="text-[11px] text-blue-700 font-mono mt-1">int = 42</p>
+      </a>
+      <a href="app.html#materi" class="card p-5 text-center hover:-translate-y-0.5 transition">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-amber-50 text-amber-700 grid place-items-center font-bold text-base mb-3">%</div>
+        <div class="text-sm font-bold text-[#172342]">Float</div>
+        <p class="text-[11px] text-amber-700 font-mono mt-1">float = 3.14</p>
+      </a>
+      <a href="app.html#materi" class="card p-5 text-center hover:-translate-y-0.5 transition">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-purple-50 text-purple-700 grid place-items-center font-bold text-base mb-3">T</div>
+        <div class="text-sm font-bold text-[#172342]">Character</div>
+        <p class="text-[11px] text-purple-700 font-mono mt-1">char = 'A'</p>
+      </a>
+      <a href="app.html#materi" class="card p-5 text-center hover:-translate-y-0.5 transition">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center font-bold text-base mb-3">99</div>
+        <div class="text-sm font-bold text-[#172342]">String</div>
+        <p class="text-[11px] text-emerald-700 font-mono mt-1">"Halo"</p>
+      </a>
+      <a href="app.html#materi" class="card p-5 text-center col-span-2 md:col-span-1 hover:-translate-y-0.5 transition">
+        <div class="w-10 h-10 mx-auto rounded-xl bg-orange-50 text-orange-700 grid place-items-center font-bold text-base mb-3">o</div>
+        <div class="text-sm font-bold text-[#172342]">Boolean</div>
+        <p class="text-[11px] text-orange-700 font-mono mt-1">bool = true</p>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
